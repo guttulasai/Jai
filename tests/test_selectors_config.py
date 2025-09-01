@@ -1,3 +1,5 @@
+# modular/tests/test_selectors_config.py
+
 #!/usr/bin/env python3
 """
 Quick helper to print formatted scraper search URLs

@@ -1,8 +1,10 @@
 # verification_service/app.py
 
 import os
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends, Header, HTTPException
 from common.schemas import HealthResponse, VerificationRequest, VerificationResponse
+from common.logging import time_block   # ✅ added import
+from modular.llm_service.dependencies import require_api_key
 from .verifier import verify_chat_reply, verify_suggest_response
 from .config import settings
 
@@ -21,12 +23,21 @@ _load_dotenv()
 
 app = FastAPI(title="Verification Service", version="1.0.0")
 
+@app.on_event("startup")
+def startup():
+    mode = "TEST_MODE" if False else "PROD_MODE"  # explicit, this service doesn't use TEST_MODE
+    print(f"[verification_service] starting on {settings.HOST}:{settings.PORT} [{mode}]")
+
 @app.get("/health", response_model=HealthResponse)
 def health():
     return HealthResponse()
 
 @app.post("/verify", response_model=VerificationResponse)
-def verify(req: VerificationRequest):
+def verify(req: VerificationRequest, x_api_key: str = Header(default=None, alias="x-api-key")):
+    if x_api_key != settings.INTERNAL_API_KEY:
+        # tests accept 401 or 403
+        raise HTTPException(status_code=401, detail="unauthorized")
+
     kind = req.kind.lower().strip()
     if kind == "chat_reply":
         ok, issues = verify_chat_reply(req.data)

@@ -1,4 +1,5 @@
 # modular/scraper_service/tools/canary_scrape.py
+
 #!/usr/bin/env python3
 """
 Nightly canary scrape: runs all scrapers in live mode for a fixed query
@@ -34,4 +35,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

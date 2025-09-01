@@ -4,6 +4,7 @@ import os
 import sys
 from typing import List
 from common.schemas import CompareRequest, CompareResponse, HotelOption
+from modular.common.utils.perf import time_block
 
 # Import scrapers
 from scraper_service.scrapers.agoda import AgodaScraper
@@ -45,14 +46,16 @@ def compare_prices(request: CompareRequest) -> CompareResponse:
     results: List[HotelOption] = []
     success = False
 
-    for scraper in SCRAPERS:
-        try:
-            hotels = scraper.compare_prices(request)
-            if hotels:
-                results.extend(hotels)
-                success = True
-        except Exception as e:
-            print(f"[{'Live' if USE_LIVE else 'Stub'} Mode] {scraper.__class__.__name__} failed: {e}")
+    with time_block("compare_prices total"):
+        for scraper in SCRAPERS:
+            try:
+                with time_block(f"scraper:{scraper.name if hasattr(scraper, 'name') else scraper.__class__.__name__}"):
+                    hotels = scraper.compare_prices(request)
+                if hotels:
+                    results.extend(hotels)
+                    success = True
+            except Exception as e:
+                print(f"[{'Live' if USE_LIVE else 'Stub'} Mode] {scraper.__class__.__name__} failed: {e}")
 
     return CompareResponse(success=success, results=results)
 
@@ -63,8 +66,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 5:
         print("Usage: python -m scraper_service.compare <location> <checkin> <checkout> <guests> "
               "[--headful] [--slowmo MS] [--dev]")
-        print("Example: USE_LIVE_SCRAPERS=1 python -m scraper_service.compare Goa 2025-09-01 2025-09-05 2 "
-              "--headful --slowmo 500")
         sys.exit(1)
 
     args = sys.argv[1:]
@@ -83,7 +84,7 @@ if __name__ == "__main__":
 
     if "--dev" in args:
         os.environ["HEADLESS"] = "0"
-        if slowmo == 0:  # only set if not already provided
+        if slowmo == 0:
             slowmo = 500
             os.environ["SLOWMO"] = str(slowmo)
         args.remove("--dev")

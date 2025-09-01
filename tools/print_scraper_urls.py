@@ -1,3 +1,5 @@
+# modular/tools/print_scraper_urls.py
+
 #!/usr/bin/env python3
 """
 Quick helper to print formatted scraper search URLs

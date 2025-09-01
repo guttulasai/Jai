@@ -3,6 +3,7 @@
 import os
 from functools import wraps
 from playwright.sync_api import sync_playwright
+from modular.common.utils.perf import time_block
 
 def with_browser(func):
     """
@@ -17,13 +18,16 @@ def with_browser(func):
         if not headless:
             print(f"[with_browser] Launching browser in headful mode with slowmo={slowmo}ms")
 
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=headless, slow_mo=slowmo)
-            page = browser.new_page()
-            try:
-                return func(page, *args, **kwargs)
-            finally:
-                browser.close()
+        with time_block("with_browser total"):
+            with sync_playwright() as p:
+                with time_block("with_browser.launch"):
+                    browser = p.chromium.launch(headless=headless, slow_mo=slowmo)
+                page = browser.new_page()
+                try:
+                    return func(page, *args, **kwargs)
+                finally:
+                    with time_block("with_browser.close"):
+                        browser.close()
     return wrapper
 
 def safe_texts(page, selector):
@@ -32,6 +36,8 @@ def safe_texts(page, selector):
     Returns an empty list if any exception occurs.
     """
     try:
-        return page.locator(selector).all_inner_texts()
+        with time_block(f"safe_texts:{selector}"):
+            return page.locator(selector).all_inner_texts()
     except Exception:
         return []
+
