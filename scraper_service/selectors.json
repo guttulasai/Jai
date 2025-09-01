@@ -1,0 +1,26 @@
+{
+  "agoda": {
+    "search_url_pattern": "https://www.agoda.com/search?city={location}&checkIn={checkin}&checkOut={checkout}&rooms={rooms}&adults={guests}",
+    "hotel_name": ".PropertyCard__HotelName",
+    "price": ".PropertyCard__Price",
+    "rating": ".ReviewScore__score"
+  },
+  "booking": {
+    "search_url_pattern": "https://www.booking.com/searchresults.html?ss={location}&checkin_year_month_monthday={checkin}&checkout_year_month_monthday={checkout}&group_adults={guests}&no_rooms={rooms}",
+    "hotel_name": "div[data-testid='title']",
+    "price": "span[data-testid='price-and-discounted-price']",
+    "rating": "div[data-testid='review-score']"
+  },
+  "goibibo": {
+    "search_url_pattern": "https://www.goibibo.com/hotels/hotels-in-{location}/?checkin={checkin}&checkout={checkout}&cc=IN&adults={guests}&rooms={rooms}",
+    "hotel_name": ".HotelCardstyles__HotelName",
+    "price": ".HotelCardstyles__CurrentPrice",
+    "rating": ".HotelCardstyles__Rating"
+  },
+  "makemytrip": {
+    "search_url_pattern": "https://www.makemytrip.com/hotels/hotel-listing/?checkin={checkin}&checkout={checkout}&locusId={location}&roomStayQualifier=1e{guests}e0&city={location}",
+    "hotel_name": ".listingRowOuter .makeFlex .latoBlack",
+    "price": ".priceDetails .actualPrice",
+    "rating": ".ratingValue"
+  }
+}
