@@ -2,7 +2,10 @@
 
 import types
 import pytest
-from scraper_service.scrapers.my_scraper import MyScraper
+try:
+    from modular.scraper_service.scrapers.my_scraper import MyScraper
+except ModuleNotFoundError:
+    from scraper_service.scrapers.my_scraper import MyScraper
 
 class FakePage:
     class FakeLocator:

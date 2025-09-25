@@ -1,4 +1,4 @@
-# modular/common/utils/perf.py
+# common/utils/perf.py
 
 import time
 from contextlib import contextmanager

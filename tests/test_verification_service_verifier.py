@@ -1,7 +1,10 @@
-# modular/tests/test_verification_service_verifier.py
+# tests/test_verification_service_verifier.py
 
 import pytest
-from verification_service import verifier
+try:
+    from modular.verification_service import verifier
+except ModuleNotFoundError:
+    from verification_service import verifier
 
 def test_verify_chat_reply_valid():
     ok, issues = verifier.verify_chat_reply({"reply": "This is fine"})

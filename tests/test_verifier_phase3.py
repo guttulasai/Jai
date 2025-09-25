@@ -1,7 +1,14 @@
-# modular/tests/test_verifier_phase3.py
+# tests/test_verifier_phase3.py
 
-from verification_service import verifier
-from verification_service.config import settings
+try:
+    from modular.verification_service import verifier
+except ModuleNotFoundError:
+    from verification_service import verifier
+
+try:
+    from modular.verification_service.config import settings
+except ModuleNotFoundError:
+    from verification_service.config import settings
 
 def test_verify_chat_reply_respects_limits():
     ok, issues = verifier.verify_chat_reply({"reply": ""})

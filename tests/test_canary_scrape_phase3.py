@@ -1,7 +1,10 @@
 # modular/tests/test_canary_scrape_phase3.py
 
 import types
-from scraper_service.tools import canary_scrape
+try:
+    from modular.scraper_service.tools import canary_scrape
+except ModuleNotFoundError:
+    from scraper_service.tools import canary_scrape
 
 def test_canary_scrape_runs(monkeypatch):
     # Mock compare_prices to avoid live scraping

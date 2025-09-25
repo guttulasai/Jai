@@ -1,9 +1,16 @@
-# modular/tests/test_scraper_service_suggest_failures.py
+# tests/test_scraper_service_suggest_failures.py
 
 import pytest
 from fastapi.testclient import TestClient
-import scraper_service.app as app_mod
-from common.schemas import SuggestResponse
+try:
+    import modular.scraper_service.app as app_mod
+except ModuleNotFoundError:
+    import scraper_service.app as app_mod
+
+try:
+    from modular.common.schemas import SuggestResponse
+except ModuleNotFoundError:
+    from common.schemas import SuggestResponsee
 
 @pytest.fixture
 def client():

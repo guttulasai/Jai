@@ -1,10 +1,17 @@
-# modular/tests/test_agoda_scraper.py
+# tests/test_agoda_scraper.py
 
 import os
 import importlib
 import pytest
-from scraper_service.scrapers.agoda import AgodaScraper
-from common.schemas import CompareRequest, HotelOption
+try:
+    from modular.scraper_service.scrapers.agoda import AgodaScraper
+except ModuleNotFoundError:
+    from scraper_service.scrapers.agoda import AgodaScraper
+
+try:
+    from modular.common.schemas import CompareRequest, HotelOption
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, HotelOption
 
 @pytest.fixture
 def sample_request():
@@ -29,7 +36,7 @@ def test_agoda_scraper_returns_expected_structure(monkeypatch, sample_request):
     assert results[0].link.startswith("http")
 
 def test_agoda_scraper_stub_mode_runs_real_code(sample_request, monkeypatch):
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
     mod = importlib.import_module("scraper_service.scrapers.agoda")
     scraper = mod.AgodaScraper()
     results = scraper.compare_prices(sample_request)

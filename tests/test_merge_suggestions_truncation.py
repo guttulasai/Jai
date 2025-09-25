@@ -1,6 +1,9 @@
 # modular/tests/test_merge_suggestions_truncation.py
 
-from scraper_service.app import merge_suggestions
+try:
+    from modular.scraper_service.app import merge_suggestions
+except ModuleNotFoundError:
+    from scraper_service.app import merge_suggestions
 
 def test_merge_suggestions_top_spots_truncated_to_5():
     src1 = [{"city": "X", "country": "Y", "score": 1.0, "top_spots": ["A","B","C","D","E"]}]

@@ -2,9 +2,20 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from gateway_service.app import app
-from gateway_service.app import _post_json, _get_json
-from common.schemas import ChatResponse, SuggestResponse, HealthResponse
+try:
+    from modular.gateway_service.app import app
+except ModuleNotFoundError:
+    from gateway_service.app import app
+
+try:
+    from modular.gateway_service.app import _post_json, _get_json
+except ModuleNotFoundError:
+    from gateway_service.app import _post_json, _get_json
+
+try:
+    from modular.common.schemas import ChatResponse, SuggestResponse, HealthResponse
+except ModuleNotFoundError:
+    from common.schemas import ChatResponse, SuggestResponse, HealthResponse
 
 @pytest.fixture
 def client():

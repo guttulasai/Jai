@@ -1,10 +1,16 @@
-# modular/tests/test_ui_client_main.py
+# tests/test_ui_client_main.py
 
 import re
 import types
 import pytest
 from datetime import datetime
-import ui_client.main as main
+try:
+    import modular.ui_client.main as main
+except ModuleNotFoundError:
+    import ui_client.main as main
+
+
+# pytest.skip("Skipping UI tests until ui.kv loading is fixed in CI", allow_module_level=True)
 
 class DummyBubble:
     def __init__(self):
@@ -24,7 +30,7 @@ def test_get_dynamic_intro_morning(monkeypatch):
 
 def test_handle_price_comparison_request_parsing(monkeypatch):
     ui = main.ChatUI()
-    ui.ids = types.SimpleNamespace(thinking_label=types.SimpleNamespace(text=""))
+    ui.ids = {"thinking_label": types.SimpleNamespace(text="")}
     ui.add_message = lambda *a, **k: DummyBubble()
     ui.hide_thinking = lambda *_: None
     ui.update_bubble_text = lambda *a, **k: None
@@ -45,7 +51,7 @@ def test_handle_price_comparison_request_parsing(monkeypatch):
 
 def test_handle_price_comparison_request_invalid(monkeypatch):
     ui = main.ChatUI()
-    ui.ids = types.SimpleNamespace(thinking_label=types.SimpleNamespace(text=""))
+    ui.ids = {"thinking_label": types.SimpleNamespace(text="")}
     ui.add_message = lambda *a, **k: DummyBubble()
     ui.hide_thinking = lambda *_: None
     ui.update_bubble_text = lambda *a, **k: None

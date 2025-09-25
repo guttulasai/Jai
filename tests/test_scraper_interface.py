@@ -1,7 +1,14 @@
-# modular/tests/test_scraper_interface.py
+# tests/test_scraper_interface.py
 
-from scraper_service.scrapers.base import ScraperInterface
-from common.schemas import CompareRequest
+try:
+    from modular.scraper_service.scrapers.base import ScraperInterface
+except ModuleNotFoundError:
+    from scraper_service.scrapers.base import ScraperInterface
+
+try:
+    from modular.common.schemas import CompareRequest
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest
 import pytest
 
 class DummyScraper(ScraperInterface):

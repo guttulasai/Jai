@@ -1,7 +1,11 @@
 # llm_service/crewai_runner.py
 
 from .llm_config import llm, search_tool
-from .agents import build_information_agent
+
+try:
+    from modular.llm_service.agents import build_information_agent
+except ModuleNotFoundError:
+    from llm_service.agents import build_information_agent
 
 def run_crewai_reply(conversation: list[dict]) -> str:
     """

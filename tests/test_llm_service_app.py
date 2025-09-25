@@ -2,9 +2,20 @@
 
 import pytest
 from fastapi.testclient import TestClient
-from llm_service.app import app
-from common.schemas import ChatRequest, ChatResponse, HealthResponse
-from llm_service.app import generate_reply, run_information_task
+try:
+    from modular.llm_service.app import app
+except ModuleNotFoundError:
+    from llm_service.app import app
+
+try:
+    from modular.common.schemas import ChatRequest, ChatResponse, HealthResponse
+except ModuleNotFoundError:
+    from common.schemas import ChatRequest, ChatResponse, HealthResponse
+
+try:
+    from modular.llm_service.app import generate_reply, run_information_task
+except ModuleNotFoundError:
+    from llm_service.app import generate_reply, run_information_task
 
 @pytest.fixture
 def client():

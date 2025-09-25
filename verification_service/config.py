@@ -3,11 +3,13 @@
 import os
 from typing import Optional
 
+# Dual-compatibility for BaseSettings
 try:
-    # pydantic v1
+    # Pydantic v2+
+    from pydantic_settings import BaseSettings
+except ImportError:
+    # Pydantic v1.x
     from pydantic import BaseSettings
-except Exception as e:  # fallback if pydantic is missing/misrouted
-    raise ImportError("pydantic is required for verification_service.config") from e
 
 
 def _load_dotenv(path: Optional[str] = None) -> None:
@@ -38,12 +40,12 @@ class Settings(BaseSettings):
     MAX_TOP_SPOTS: int = 10
 
     class Config:
-        case_sensitive = True  # match exact env var names
-        env_prefix = ""        # read HOST, PORT, etc. directly from environment
+        case_sensitive = True
+        env_prefix = ""
 
 
-# Allow tests to intercept dotenv loading
-_load_dotenv()
+# Load a .env that sits alongside this file, if present
+_load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
 # Instantiate once at module import so tests can `importlib.reload(cfg)` to refresh from env
 settings = Settings()

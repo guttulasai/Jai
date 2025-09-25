@@ -3,8 +3,15 @@
 import os
 import importlib
 import pytest
-from scraper_service.scrapers.goibibo import GoibiboScraper
-from common.schemas import CompareRequest, HotelOption
+try:
+    from modular.scraper_service.scrapers.goibibo import GoibiboScraper
+except ModuleNotFoundError:
+    from scraper_service.scrapers.goibibo import GoibiboScraper
+
+try:
+    from modular.common.schemas import CompareRequest, HotelOption
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, HotelOption
 
 @pytest.fixture
 def sample_request():
@@ -28,7 +35,7 @@ def test_goibibo_scraper_returns_expected(monkeypatch, sample_request):
     assert results[1].rating == "4.4"
 
 def test_goibibo_scraper_stub_mode_runs_real_code(sample_request, monkeypatch):
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
     mod = importlib.import_module("scraper_service.scrapers.goibibo")
     scraper = mod.GoibiboScraper()
     results = scraper.compare_prices(sample_request)

@@ -7,7 +7,7 @@ import pytest
 
 def test_compare_cli_flags_parsing(monkeypatch):
     # Use stub mode to avoid Playwright
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
 
     argv = [
         "scraper_service.compare",

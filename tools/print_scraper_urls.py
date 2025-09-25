@@ -1,4 +1,4 @@
-# modular/tools/print_scraper_urls.py
+# tools/print_scraper_urls.py
 
 #!/usr/bin/env python3
 """
@@ -6,7 +6,7 @@ Quick helper to print formatted scraper search URLs
 based on selectors.json patterns.
 
 Usage:
-    python tools/print_scraper_urls.py <location> <checkin> <checkout> <guests> [--only SCRAPER1 SCRAPER2 ...]
+    python tools/print_scraper_urls.py <location> <checkin> <checkout> <guests> [--only SCRAPER1 SCRAPER2 ...] [--diff]
 """
 
 import os
@@ -22,26 +22,45 @@ SELECTORS_PATH = os.path.join(
 )
 
 def load_selectors():
+    """Load selectors.json or exit with a clear error."""
     if not os.path.exists(SELECTORS_PATH):
         sys.exit(f"ERROR: selectors.json not found at {SELECTORS_PATH}")
     with open(SELECTORS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
 
-def main():
-    args = sys.argv[1:]
-    if len(args) < 4:
-        print("Usage: python tools/print_scraper_urls.py <location> <checkin> <checkout> <guests> [--only SCRAPER1 SCRAPER2 ...]")
+def parse_args(argv):
+    """Parse CLI args into components."""
+    if len(argv) < 4:
+        print("Usage: python tools/print_scraper_urls.py <location> <checkin> <checkout> <guests> "
+              "[--only SCRAPER1 SCRAPER2 ...] [--diff]")
         sys.exit(1)
 
-    location, checkin, checkout, guests = args[:4]
+    location, checkin, checkout, guests = argv[:4]
     only_scrapers = []
+    diff_mode = False
 
-    if len(args) > 4:
-        if args[4] == "--only" and len(args) > 5:
-            only_scrapers = [s.lower() for s in args[5:]]
-        else:
+    extras = argv[4:]
+    # Normalise flags
+    if "--diff" in extras:
+        diff_mode = True
+        extras = [a for a in extras if a != "--diff"]
+
+    if "--only" in extras:
+        idx = extras.index("--only")
+        names = extras[idx + 1:]
+        if not names:
             sys.exit("ERROR: Invalid --only usage. Example: --only BookingCom Airbnb")
+        # Allow comma-separated or space-separated
+        only_scrapers = []
+        for name in names:
+            only_scrapers.extend([n.strip().lower() for n in name.split(",") if n.strip()])
 
+    return location, checkin, checkout, guests, only_scrapers, diff_mode
+
+def main():
+    location, checkin, checkout, guests, only_scrapers, diff_mode = parse_args(sys.argv[1:])
+
+    # Validate date formats
     try:
         datetime.strptime(checkin, "%Y-%m-%d")
         datetime.strptime(checkout, "%Y-%m-%d")
@@ -49,6 +68,9 @@ def main():
         sys.exit("ERROR: Dates must be in YYYY-MM-DD format")
 
     selectors_data = load_selectors()
+
+    if diff_mode:
+        print(f"[DIFF MODE] {location} {checkin}→{checkout} guests={guests}")
 
     print(f"\n📍 Location: {location}")
     print(f"🗓  Check-in: {checkin}")

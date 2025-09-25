@@ -3,7 +3,10 @@
 import os
 import importlib
 import pytest
-from common.schemas import SuggestResponse, Suggestion
+try:
+    from modular.common.schemas import SuggestResponse, Suggestion
+except ModuleNotFoundError:
+    from common.schemas import SuggestResponse, Suggestion
 
 @pytest.fixture
 def sample_query():
@@ -12,7 +15,7 @@ def sample_query():
 
 def test_suggest_endpoint_stub_mode(monkeypatch, sample_query):
     # Force stub mode if your suggest logic depends on it
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
 
     # Import and reload scraper_service.app to pick up env var
     app_mod = importlib.import_module("scraper_service.app")

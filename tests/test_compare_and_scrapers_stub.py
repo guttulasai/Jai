@@ -3,8 +3,15 @@
 import os
 import importlib
 import pytest
-from common.schemas import CompareRequest, HotelOption, CompareResponse, Suggestion
-from scraper_service.app import merge_suggestions
+try:
+    from modular.common.schemas import CompareRequest, HotelOption, CompareResponse, Suggestion
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, HotelOption, CompareResponse, Suggestion
+
+try:
+    from modular.scraper_service.app import merge_suggestions
+except ModuleNotFoundError:
+    from scraper_service.app import merge_suggestions
 
 @pytest.fixture
 def sample_request():
@@ -17,7 +24,7 @@ def sample_request():
 
 def test_compare_prices_stub_mode(sample_request, monkeypatch):
     # Force stub mode
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
     # Reload compare module so it picks up env var
     from scraper_service import compare
     importlib.reload(compare)
@@ -40,7 +47,7 @@ def test_compare_prices_stub_mode(sample_request, monkeypatch):
 ])
 def test_individual_scraper_stub_output(scraper_module, sample_request, monkeypatch):
     # Force stub mode
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
     mod = importlib.import_module(scraper_module)
     # Each scraper class is the only class in its module that subclasses ScraperInterface
     scraper_classes = [
@@ -122,12 +129,12 @@ def test_compare_prices_endpoint_stub(monkeypatch):
 
     # Build a minimal valid CompareRequest payload
     payload = {
-        "city": "Paris",
-        "country": "France",
-        "checkin": "2025-09-01",
-        "checkout": "2025-09-05",
-        "guests": 2
-    }
+    "location": "Hyderabad",
+    "checkin": "2025-09-01",
+    "checkout": "2025-09-05",
+    "guests": 2
+    }   
+
 
     resp = client.post("/compare_prices", json=payload)
     assert resp.status_code == 200

@@ -1,9 +1,30 @@
 {
   "agoda": {
-    "search_url_pattern": "https://www.agoda.com/search?city={location}&checkIn={checkin}&checkOut={checkout}&rooms={rooms}&adults={guests}",
-    "hotel_name": ".PropertyCard__HotelName",
-    "price": ".PropertyCard__Price",
-    "rating": ".ReviewScore__score"
+   "search_box": "[data-selenium='textInput']",
+   "suggestion_item": "[data-selenium='autosuggest-item']",
+   "city": "[data-selenium='autosuggest-item'] h3, [data-selenium='autosuggest-item'] [data-testid='destination-card-city-name']",
+   "country": "[data-selenium='autosuggest-item'] span:not([data-testid])",
+   "hotel_name": "[data-element-name='property-card-name']",
+   "price": "[data-element-name='final-price']",
+   "rating": "[data-element-name='property-card-review'] span:first-child",
+   "next_month_button": "[data-selenium='calendar-next-month-button']",
+   "month_caption": ".CalendarMonth_caption, [data-selenium='calendar-caption']"
+  },
+  "agoda_flights": {
+   "origin_input": "[data-selenium='flight-origin-search-input']",
+   "destination_input": "[data-selenium='flight-destination-search-input']",
+   "suggestion_item": "[data-selenium='autosuggest-item']",
+   "date_selector": "[data-selenium='date-selector-title']",
+   "month_caption": ".DayPicker-Caption, .CalendarMonth_caption, [data-selenium='calendar-caption']",
+   "search_button": "button:has-text('SEARCH FLIGHTS')",
+   "flight_card": ".flight-card",
+   "airline_name": "p.iYbjBz",
+   "departure_time": "[data-selenium='departure-time']",
+   "arrival_time": "[data-selenium='arrival-time']",
+   "duration": "[data-selenium='duration']",
+   "price": "[data-testid='flex-date-item-price'], [data-selenium='final-price'], .price",
+   "badge": "[data-element-name='flight-cheapest-itinerary']",
+   "next_month_button": "[data-selenium='calendar-next-month-button']"
   },
   "booking": {
     "search_url_pattern": "https://www.booking.com/searchresults.html?ss={location}&checkin_year_month_monthday={checkin}&checkout_year_month_monthday={checkout}&group_adults={guests}&no_rooms={rooms}",
@@ -13,6 +34,10 @@
   },
   "goibibo": {
     "search_url_pattern": "https://www.goibibo.com/hotels/hotels-in-{location}/?checkin={checkin}&checkout={checkout}&cc=IN&adults={guests}&rooms={rooms}",
+    "search_box": "input[placeholder='Search for city, area or property']",
+    "suggestion_item": ".SearchList__Item",
+    "city": ".SearchList__Item .CityName",
+    "country": ".SearchList__Item .CountryName",
     "hotel_name": ".HotelCardstyles__HotelName",
     "price": ".HotelCardstyles__CurrentPrice",
     "rating": ".HotelCardstyles__Rating"

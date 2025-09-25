@@ -3,8 +3,15 @@
 import os
 import importlib
 import pytest
-from scraper_service.scrapers.booking import BookingScraper
-from common.schemas import CompareRequest, HotelOption
+try:
+    from modular.scraper_service.scrapers.booking import BookingScraper
+except ModuleNotFoundError:
+    from scraper_service.scrapers.booking import BookingScraper
+
+try:
+    from modular.common.schemas import CompareRequest, HotelOption
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, HotelOption
 
 @pytest.fixture
 def sample_request():
@@ -28,7 +35,7 @@ def test_booking_scraper_returns_expected(monkeypatch, sample_request):
     assert results[0].rating == "4.2"
 
 def test_booking_scraper_stub_mode_runs_real_code(sample_request, monkeypatch):
-    monkeypatch.setenv("USE_LIVE_SCRAPERS", "0")
+    monkeypatch.setenv("USE_LIVE_SCRAPERS", os.getenv("USE_LIVE_SCRAPERS", "0"))
     mod = importlib.import_module("scraper_service.scrapers.booking")
     scraper = mod.BookingScraper()
     results = scraper.compare_prices(sample_request)

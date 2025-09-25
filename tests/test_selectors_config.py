@@ -1,4 +1,4 @@
-# modular/tests/test_selectors_config.py
+# tests/test_selectors_config.py
 
 #!/usr/bin/env python3
 """

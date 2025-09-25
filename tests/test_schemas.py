@@ -1,7 +1,14 @@
-# modular/tests/test_schemas.py
+# tests/test_schemas.py
 
-from common.schemas import CompareRequest, CompareResponse, HotelOption,HealthResponse, ChatRequest, ChatResponse,Suggestion, SuggestResponse , HotelOption, CompareRequest, CompareResponse
-from common import schemas
+try:
+    from modular.common.schemas import CompareRequest, CompareResponse, HotelOption, HealthResponse, ChatRequest, ChatResponse, Suggestion, SuggestResponse
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, CompareResponse, HotelOption, HealthResponse, ChatRequest, ChatResponse, Suggestion, SuggestResponse
+
+try:
+    from modular.common import schemas
+except ModuleNotFoundError:
+    from common import schemas
 import pytest
 
 def test_compare_request_valid():

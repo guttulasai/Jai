@@ -1,4 +1,4 @@
-# modular/tests/test_verification_service_config.py
+# tests/test_verification_service_config.py
 
 import os
 import tempfile

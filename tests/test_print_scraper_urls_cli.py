@@ -1,4 +1,4 @@
-# modular/tests/test_print_scraper_urls_cli.py
+# tests/test_print_scraper_urls_cli.py
 
 import sys
 import tempfile

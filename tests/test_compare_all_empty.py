@@ -1,7 +1,14 @@
 # modular/tests/test_compare_all_empty.py
 
-from scraper_service import compare
-from common.schemas import CompareRequest, CompareResponse
+try:
+    from modular.scraper_service import compare
+except ModuleNotFoundError:
+    from scraper_service import compare
+
+try:
+    from modular.common.schemas import CompareRequest, CompareResponse
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest, CompareResponse
 import pytest
 
 class EmptyScraper:

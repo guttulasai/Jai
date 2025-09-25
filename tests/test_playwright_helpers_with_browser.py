@@ -1,9 +1,12 @@
-# modular/tests/test_playwright_helpers_with_browser.py
+# tests/test_playwright_helpers_with_browser.py
 
 import os
 import types
 import pytest
-from scraper_service.utils.playwright_helpers import with_browser
+try:
+    from modular.scraper_service.utils.playwright_helpers import with_browser
+except ModuleNotFoundError:
+    from scraper_service.utils.playwright_helpers import with_browser
 
 class FakePage:
     pass

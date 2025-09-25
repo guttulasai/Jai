@@ -1,4 +1,4 @@
-# modular/tests/test_schemas_phase3.py
+# tests/test_schemas_phase3.py
 
 import sys
 from pathlib import Path
@@ -11,7 +11,10 @@ ROOT_DIR = Path(__file__).resolve().parents[2]  # go up from tests/ to project r
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from modular.common import schemas
+try:
+    from modular.common import schemas
+except ModuleNotFoundError:
+    from common import schemas
 
 
 def test_schema_version_defaults():

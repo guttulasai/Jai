@@ -1,9 +1,20 @@
-# modular/tests/test_verification_full_shapes.py
+# tests/test_verification_full_shapes.py
 
 from fastapi.testclient import TestClient
-from verification_service.app import app
-from verification_service.config import settings
-from common.schemas import SuggestResponse, Suggestion, ChatResponse
+try:
+    from modular.verification_service.app import app
+except ModuleNotFoundError:
+    from verification_service.app import app
+
+try:
+    from modular.verification_service.config import settings
+except ModuleNotFoundError:
+    from verification_service.config import settings
+
+try:
+    from modular.common.schemas import SuggestResponse, Suggestion, ChatResponse
+except ModuleNotFoundError:
+    from common.schemas import SuggestResponse, Suggestion, ChatResponse
 
 client = TestClient(app)
 API_HEADERS = {"x-api-key": settings.INTERNAL_API_KEY}

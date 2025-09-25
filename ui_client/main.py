@@ -40,13 +40,15 @@ def _load_dotenv(path: str = ".env"):
             os.environ.setdefault(k.strip(), v.strip())
 
 _load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
+kv_path = os.path.join(os.path.dirname(__file__), "ui.kv")
 
 # Single base URL for all calls
 GATEWAY_URL = os.getenv("GATEWAY_URL", "http://127.0.0.1:8010")
 CHAT_STREAM_ENDPOINT = f"{GATEWAY_URL}/chat/stream"  # use streaming SSE endpoint
 COMPARE_ENDPOINT = f"{GATEWAY_URL}/compare_prices"
 
-Builder.load_file("ui.kv")
+# Builder.load_file("ui.kv")
+Builder.load_file(kv_path)
 
 class MessageBubble(BoxLayout):
     text = StringProperty("")

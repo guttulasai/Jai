@@ -1,6 +1,9 @@
 # modular/tests/test_merge_suggestions_phase3.py
 
-from scraper_service.app import merge_suggestions
+try:
+    from modular.scraper_service.app import merge_suggestions
+except ModuleNotFoundError:
+    from scraper_service.app import merge_suggestions
 
 def test_merge_suggestions_score_vs_spots():
     src1 = [{"city": "A", "country": "X", "score": 1.0, "top_spots": ["s1"]}]

@@ -1,4 +1,4 @@
-# modular/scraper_service/tools/canary_scrape.py
+# scraper_service/tools/canary_scrape.py
 
 #!/usr/bin/env python3
 """
@@ -11,14 +11,21 @@ import logging
 from datetime import date, timedelta
 
 # Expose `compare` so tests can monkeypatch `compare.compare_prices`
-from scraper_service.tools import compare
-from common.schemas import CompareRequest
+try:
+    from modular.scraper_service.tools import compare
+except ModuleNotFoundError:
+    from scraper_service.tools import compare
+
+try:
+    from modular.common.schemas import CompareRequest
+except ModuleNotFoundError:
+    from common.schemas import CompareRequest
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("canary_scrape")
 
 def main():
-    os.environ["USE_LIVE_SCRAPERS"] = "1"
+    use_live_scrapers = int(os.getenv("USE_LIVE_SCRAPERS", "0"))
     checkin = date.today() + timedelta(days=30)
     checkout = checkin + timedelta(days=2)
     req = CompareRequest(
