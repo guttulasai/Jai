@@ -66,3 +66,6 @@ temp/
 # Scraper cache or temp outputs
 .scrapy/
 .cache/
+.venv
+.env
+*.bak
